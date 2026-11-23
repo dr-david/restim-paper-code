@@ -1,0 +1,12 @@
+/.r-library
+/data/raw/
+/data/local/
+/output/
+/.Rhistory
+/Rplots.pdf
+/.venv/
+/.mamba-env/
+__pycache__/
+*.egg-info/
+
+/data/wastewaterscan/metagenomic/

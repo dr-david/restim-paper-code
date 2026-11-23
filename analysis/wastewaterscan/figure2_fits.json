@@ -1,0 +1,423 @@
+{
+  "analysis_window": {
+    "start": "2025-11-02",
+    "end": "2026-09-12"
+  },
+  "spline_settings": {
+    "knot_spacing_days": 21.0,
+    "penalty_time_scale_days": 14.0,
+    "extrapolation_days": 14
+  },
+  "model_settings": {
+    "detection": {
+      "observation_model": "bernoulli_cloglog",
+      "location_dynamics_prior": "lognormal"
+    },
+    "continuous": {
+      "observation_model": "zero_inflated_lognormal",
+      "location_dynamics_prior": "lognormal"
+    },
+    "weekly_counts": {
+      "observation_model": "negative_binomial",
+      "observation_window_days": 7,
+      "curvature_prior_scale": 0.05,
+      "location_curvature_prior_scale": 0.025
+    },
+    "weekly_positivity": {
+      "curvature_prior_scale": 0.05
+    }
+  },
+  "sampler_defaults": {
+    "num_warmup": 1500,
+    "num_samples": 2000,
+    "num_chains": 4,
+    "target_accept_prob": 0.995,
+    "max_tree_depth": 12
+  },
+  "dense_mass_blocks": {
+    "detection": [
+      [
+        "eta_intercept",
+        "linear_growth",
+        "curvature_scale",
+        "standard_spline",
+        "location_intercept_sd",
+        "location_growth_sd",
+        "location_curvature_scale",
+        "standard_location_intercept",
+        "standard_location_growth"
+      ]
+    ],
+    "rpkmf": [
+      [
+        "eta_intercept",
+        "linear_growth",
+        "curvature_scale",
+        "standard_spline",
+        "location_intercept_sd",
+        "location_growth_sd",
+        "location_curvature_scale",
+        "standard_location_intercept",
+        "standard_location_growth",
+        "mean_log_lognormal_sigma",
+        "location_log_lognormal_sigma_sd",
+        "mean_zero_gate_parameter",
+        "location_zero_gate_sd"
+      ]
+    ],
+    "clinical": [
+      [
+        "eta_intercept",
+        "linear_growth",
+        "curvature_scale",
+        "standard_spline",
+        "location_intercept_sd",
+        "location_growth_sd",
+        "location_curvature_scale",
+        "standard_location_intercept",
+        "standard_location_growth",
+        "mean_log_nb_concentration",
+        "location_log_nb_concentration_sd"
+      ]
+    ]
+  },
+  "fits": [
+    {
+      "id": "influenza_a-detection",
+      "virus": "Influenza A",
+      "signal": "Metagenomics detections",
+      "model": "detection",
+      "response": "detected",
+      "data": "wastewaterscan/metagenomic/influenza_a.tsv",
+      "data_sha256": "884999e20cf518b4457bbcf63eee13e6bc433d1dcd784ff13bca9550e72b68ba",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "detection"
+      },
+      "seed": 20261104
+    },
+    {
+      "id": "influenza_a-rpkmf",
+      "virus": "Influenza A",
+      "signal": "Metagenomics RPKMF",
+      "model": "continuous",
+      "response": "RPKMF",
+      "data": "wastewaterscan/metagenomic/influenza_a.tsv",
+      "data_sha256": "884999e20cf518b4457bbcf63eee13e6bc433d1dcd784ff13bca9550e72b68ba",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261110
+    },
+    {
+      "id": "influenza_a-ddpcr",
+      "virus": "Influenza A",
+      "signal": "Quantitative ddPCR",
+      "model": "continuous",
+      "response": "concentration",
+      "data": "raw/wastewaterscan/ddpcr/influenza_a.tsv",
+      "data_sha256": "e0179c6e4fdff2f1e00144dce1b04e44ac2a6caebf98bc5eea2fdc98e472d57a",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261103
+    },
+    {
+      "id": "influenza_a-clinical",
+      "virus": "Influenza A",
+      "signal": "Clinical",
+      "model": "weekly_counts",
+      "response": "count",
+      "data": "raw/wastewaterscan/clinical/influenza_a.tsv",
+      "data_sha256": "2769dacdd88ade65a475bf4dc453eee8ddc6a17e4d5d47548853e994f6ddcd0c",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "clinical"
+      },
+      "seed": 20261102
+    },
+    {
+      "id": "hmpv-detection",
+      "virus": "HMPV",
+      "signal": "Metagenomics detections",
+      "model": "detection",
+      "response": "detected",
+      "data": "wastewaterscan/metagenomic/hmpv.tsv",
+      "data_sha256": "4890082dfbb0984c0830be571f2e4b24e26744b1991a11dadb45471e7ebb57b2",
+      "trajectory_draw_stride": 4,
+      "sampler": {
+        "dense_mass": "detection"
+      },
+      "seed": 20261106
+    },
+    {
+      "id": "hmpv-rpkmf",
+      "virus": "HMPV",
+      "signal": "Metagenomics RPKMF",
+      "model": "continuous",
+      "response": "RPKMF",
+      "data": "wastewaterscan/metagenomic/hmpv.tsv",
+      "data_sha256": "4890082dfbb0984c0830be571f2e4b24e26744b1991a11dadb45471e7ebb57b2",
+      "trajectory_draw_stride": 4,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261112
+    },
+    {
+      "id": "hmpv-ddpcr",
+      "virus": "HMPV",
+      "signal": "Quantitative ddPCR",
+      "model": "continuous",
+      "response": "concentration",
+      "data": "raw/wastewaterscan/ddpcr/hmpv.tsv",
+      "data_sha256": "3a88a3332c56acff6b69d0a9e0d8a6b70e123f51cacef9e7543169f811893184",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261104
+    },
+    {
+      "id": "hmpv-clinical",
+      "virus": "HMPV",
+      "signal": "Clinical",
+      "model": "weekly_counts",
+      "response": "count",
+      "data": "raw/wastewaterscan/clinical/hmpv.tsv",
+      "data_sha256": "4e054f7665b1d941c54560c72e8eaafa574e690a85f0af0c18ed860561b4faf0",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "clinical"
+      },
+      "seed": 20261019
+    },
+    {
+      "id": "enterovirus_d68-detection",
+      "virus": "EV-D68",
+      "signal": "Metagenomics detections",
+      "model": "detection",
+      "response": "detected",
+      "data": "wastewaterscan/metagenomic/enterovirus_d68.tsv",
+      "data_sha256": "637eb55838ffa25346eb199a5f455e1852a135720e1daba7d6af9e0e3ce6257a",
+      "trajectory_draw_stride": 4,
+      "sampler": {
+        "dense_mass": "detection"
+      },
+      "seed": 20261108
+    },
+    {
+      "id": "enterovirus_d68-rpkmf",
+      "virus": "EV-D68",
+      "signal": "Metagenomics RPKMF",
+      "model": "continuous",
+      "response": "RPKMF",
+      "data": "wastewaterscan/metagenomic/enterovirus_d68.tsv",
+      "data_sha256": "637eb55838ffa25346eb199a5f455e1852a135720e1daba7d6af9e0e3ce6257a",
+      "trajectory_draw_stride": 4,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261114
+    },
+    {
+      "id": "enterovirus_d68-ddpcr",
+      "virus": "EV-D68",
+      "signal": "Quantitative ddPCR",
+      "model": "continuous",
+      "response": "concentration",
+      "data": "raw/wastewaterscan/ddpcr/enterovirus_d68.tsv",
+      "data_sha256": "424c09d484720baeea54b138bc563d7b68fd32b304584bb72ed895d2b8c87a50",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261102
+    },
+    {
+      "id": "enterovirus_d68-clinical",
+      "virus": "EV-D68",
+      "signal": "Clinical",
+      "model": "weekly_positivity",
+      "response": "approx_positive_count",
+      "data": "raw/wastewaterscan/clinical/enterovirus_d68.tsv",
+      "data_sha256": "9a74a3eff57986847722d28123e9b6f943e84a3f4fc27b88a6e4adbc04daa505",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "num_chains": 2,
+        "target_accept_prob": 0.999
+      },
+      "seed": 20261020
+    },
+    {
+      "id": "rsv-detection",
+      "virus": "RSV",
+      "signal": "Metagenomics detections",
+      "model": "detection",
+      "response": "detected",
+      "data": "wastewaterscan/metagenomic/rsv.tsv",
+      "data_sha256": "3f41ad2d8e852e7e607555bfc0bfaace7b88fddac658f36a248e18a7f233299c",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "detection"
+      },
+      "seed": 20261103
+    },
+    {
+      "id": "rsv-rpkmf",
+      "virus": "RSV",
+      "signal": "Metagenomics RPKMF",
+      "model": "continuous",
+      "response": "RPKMF",
+      "data": "wastewaterscan/metagenomic/rsv.tsv",
+      "data_sha256": "3f41ad2d8e852e7e607555bfc0bfaace7b88fddac658f36a248e18a7f233299c",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261104
+    },
+    {
+      "id": "rsv-ddpcr",
+      "virus": "RSV",
+      "signal": "Quantitative ddPCR",
+      "model": "continuous",
+      "response": "concentration",
+      "data": "raw/wastewaterscan/ddpcr/rsv.tsv",
+      "data_sha256": "32beb8a796350742b2b6b98a48469803b32e8ab69608f84155a0139fedd49866",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261106
+    },
+    {
+      "id": "rsv-clinical",
+      "virus": "RSV",
+      "signal": "Clinical",
+      "model": "weekly_counts",
+      "response": "count",
+      "data": "raw/wastewaterscan/clinical/rsv.tsv",
+      "data_sha256": "58e578501db762c8c9f971e4f573278fe45dc97b72ea2b40e4df3d4ebf675de3",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "clinical"
+      },
+      "seed": 20261105
+    },
+    {
+      "id": "influenza_b-detection",
+      "virus": "Influenza B",
+      "signal": "Metagenomics detections",
+      "model": "detection",
+      "response": "detected",
+      "data": "wastewaterscan/metagenomic/influenza_b.tsv",
+      "data_sha256": "465330036eb865acaa9f99eb9dc3cdc85ed368717c774f4a81e6a28d7bf4a64a",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "detection"
+      },
+      "seed": 20261108
+    },
+    {
+      "id": "influenza_b-rpkmf",
+      "virus": "Influenza B",
+      "signal": "Metagenomics RPKMF",
+      "model": "continuous",
+      "response": "RPKMF",
+      "data": "wastewaterscan/metagenomic/influenza_b.tsv",
+      "data_sha256": "465330036eb865acaa9f99eb9dc3cdc85ed368717c774f4a81e6a28d7bf4a64a",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261109
+    },
+    {
+      "id": "influenza_b-ddpcr",
+      "virus": "Influenza B",
+      "signal": "Quantitative ddPCR",
+      "model": "continuous",
+      "response": "concentration",
+      "data": "raw/wastewaterscan/ddpcr/influenza_b.tsv",
+      "data_sha256": "39fafebc48d934fe40cdf301cec462c51f9af232d466c8ca711da65513e19e76",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261111
+    },
+    {
+      "id": "influenza_b-clinical",
+      "virus": "Influenza B",
+      "signal": "Clinical",
+      "model": "weekly_counts",
+      "response": "count",
+      "data": "raw/wastewaterscan/clinical/influenza_b.tsv",
+      "data_sha256": "b6b7ead272ffb7313b61fe73d17752d230ba4ae9e9d306d9a828f100b5f1a535",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "clinical"
+      },
+      "seed": 20261110
+    },
+    {
+      "id": "sars_cov2-detection",
+      "virus": "SARS-CoV-2",
+      "signal": "Metagenomics detections",
+      "model": "detection",
+      "response": "detected",
+      "data": "wastewaterscan/metagenomic/sars_cov2.tsv",
+      "data_sha256": "5b7d108d0b2fd44bf8b615fa963902ed1542a175baa61f5ba12df851fd6f4e0f",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "detection"
+      },
+      "seed": 20261113
+    },
+    {
+      "id": "sars_cov2-rpkmf",
+      "virus": "SARS-CoV-2",
+      "signal": "Metagenomics RPKMF",
+      "model": "continuous",
+      "response": "RPKMF",
+      "data": "wastewaterscan/metagenomic/sars_cov2.tsv",
+      "data_sha256": "5b7d108d0b2fd44bf8b615fa963902ed1542a175baa61f5ba12df851fd6f4e0f",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261114
+    },
+    {
+      "id": "sars_cov2-ddpcr",
+      "virus": "SARS-CoV-2",
+      "signal": "Quantitative ddPCR",
+      "model": "continuous",
+      "response": "concentration",
+      "data": "raw/wastewaterscan/ddpcr/sars_cov2.tsv",
+      "data_sha256": "b1f9a5572dc1bb0d934719203d4b01d0b86d71e42be6978dfba7db795e987c2b",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "rpkmf"
+      },
+      "seed": 20261116
+    },
+    {
+      "id": "sars_cov2-clinical",
+      "virus": "SARS-CoV-2",
+      "signal": "Clinical",
+      "model": "weekly_counts",
+      "response": "count",
+      "data": "raw/wastewaterscan/clinical/sars_cov2.tsv",
+      "data_sha256": "c61a823753bbb04b2d8bfceff1b871c51db858abcdf343ee4dca74ea9a50e66d",
+      "trajectory_draw_stride": 1,
+      "sampler": {
+        "dense_mass": "clinical"
+      },
+      "seed": 20261115
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "restim-paper"
+version = "0.1.0"
+description = "Reproduction code for sequencing-based estimation of epidemic dynamics."
+requires-python = ">=3.12"
+dependencies = ["jax", "numpy", "pandas", "scipy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

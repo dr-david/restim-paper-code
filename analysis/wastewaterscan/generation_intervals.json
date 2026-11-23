@@ -1,0 +1,26 @@
+{
+  "primary": {
+    "Influenza A": {"mean_days": 3.2, "sd_days": 2.1},
+    "HMPV": {"mean_days": 5.2, "sd_days": 3.26},
+    "EV-D68": {"mean_days": 5.0, "sd_days": 2.6},
+    "RSV": {"mean_days": 5.1, "sd_days": 3.1},
+    "Influenza B": {"mean_days": 3.0, "sd_days": 2.1},
+    "SARS-CoV-2": {"mean_days": 3.2, "sd_days": 1.5}
+  },
+  "shorter": {
+    "Influenza A": {"mean_days": 2.8, "sd_days": 1.6},
+    "HMPV": {"mean_days": 4.0, "sd_days": 1.5},
+    "EV-D68": {"mean_days": 3.7, "sd_days": 2.6},
+    "RSV": {"mean_days": 3.2, "sd_days": 1.5},
+    "Influenza B": {"mean_days": 2.6, "sd_days": 1.5},
+    "SARS-CoV-2": {"mean_days": 3.2, "sd_days": 1.5}
+  },
+  "longer": {
+    "Influenza A": {"mean_days": 3.5, "sd_days": 1.9},
+    "HMPV": {"mean_days": 5.2, "sd_days": 3.26},
+    "EV-D68": {"mean_days": 7.0, "sd_days": 2.6},
+    "RSV": {"mean_days": 7.5, "sd_days": 3.1},
+    "Influenza B": {"mean_days": 3.7, "sd_days": 2.0},
+    "SARS-CoV-2": {"mean_days": 3.2, "sd_days": 1.5}
+  }
+}
