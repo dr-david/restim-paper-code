@@ -1,0 +1,8 @@
+name: restim-paper-state
+channels:
+  - defaults
+dependencies:
+  - python=3.12.16
+  - pip=26.2.2
+  - setuptools=84.2.1
+  - wheel=0.48.0

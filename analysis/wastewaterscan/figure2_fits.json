@@ -89,7 +89,7 @@
       "model": "detection",
       "response": "detected",
       "data": "wastewaterscan/metagenomic/influenza_a.tsv",
-      "data_sha256": "884999e20cf518b4457bbcf63eee13e6bc433d1dcd784ff13bca9550e72b68ba",
+      "data_sha256": "3ccab435c51cd52620d647cf3c2c34b66caf3308cf47f900514b570243378fd3",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "detection"
@@ -103,7 +103,7 @@
       "model": "continuous",
       "response": "RPKMF",
       "data": "wastewaterscan/metagenomic/influenza_a.tsv",
-      "data_sha256": "884999e20cf518b4457bbcf63eee13e6bc433d1dcd784ff13bca9550e72b68ba",
+      "data_sha256": "3ccab435c51cd52620d647cf3c2c34b66caf3308cf47f900514b570243378fd3",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -116,8 +116,8 @@
       "signal": "Quantitative ddPCR",
       "model": "continuous",
       "response": "concentration",
-      "data": "raw/wastewaterscan/ddpcr/influenza_a.tsv",
-      "data_sha256": "e0179c6e4fdff2f1e00144dce1b04e44ac2a6caebf98bc5eea2fdc98e472d57a",
+      "data": "local/plant-date-matched-dpcr-inputs/influenza_a.tsv",
+      "data_sha256": "b51055b06b409828e906d99bf7329f0a6ca482bed26495934672ba1159fa1c34",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -145,7 +145,7 @@
       "model": "detection",
       "response": "detected",
       "data": "wastewaterscan/metagenomic/hmpv.tsv",
-      "data_sha256": "4890082dfbb0984c0830be571f2e4b24e26744b1991a11dadb45471e7ebb57b2",
+      "data_sha256": "c81b473cbea5eabaf743697262d174253cb0fffcbea92d8f77afff24a04fc956",
       "trajectory_draw_stride": 4,
       "sampler": {
         "dense_mass": "detection"
@@ -159,7 +159,7 @@
       "model": "continuous",
       "response": "RPKMF",
       "data": "wastewaterscan/metagenomic/hmpv.tsv",
-      "data_sha256": "4890082dfbb0984c0830be571f2e4b24e26744b1991a11dadb45471e7ebb57b2",
+      "data_sha256": "c81b473cbea5eabaf743697262d174253cb0fffcbea92d8f77afff24a04fc956",
       "trajectory_draw_stride": 4,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -172,8 +172,8 @@
       "signal": "Quantitative ddPCR",
       "model": "continuous",
       "response": "concentration",
-      "data": "raw/wastewaterscan/ddpcr/hmpv.tsv",
-      "data_sha256": "3a88a3332c56acff6b69d0a9e0d8a6b70e123f51cacef9e7543169f811893184",
+      "data": "local/plant-date-matched-dpcr-inputs/hmpv.tsv",
+      "data_sha256": "a9e08d78062f1f474f0b5aa7926ec429b49173f9bfe82dba0816c71e8ac0290e",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -201,7 +201,7 @@
       "model": "detection",
       "response": "detected",
       "data": "wastewaterscan/metagenomic/enterovirus_d68.tsv",
-      "data_sha256": "637eb55838ffa25346eb199a5f455e1852a135720e1daba7d6af9e0e3ce6257a",
+      "data_sha256": "4bd354f8a3ec68dc638e4c77fe7e172ad5cee4c41e94316daf6638a607be4229",
       "trajectory_draw_stride": 4,
       "sampler": {
         "dense_mass": "detection"
@@ -215,7 +215,7 @@
       "model": "continuous",
       "response": "RPKMF",
       "data": "wastewaterscan/metagenomic/enterovirus_d68.tsv",
-      "data_sha256": "637eb55838ffa25346eb199a5f455e1852a135720e1daba7d6af9e0e3ce6257a",
+      "data_sha256": "4bd354f8a3ec68dc638e4c77fe7e172ad5cee4c41e94316daf6638a607be4229",
       "trajectory_draw_stride": 4,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -228,8 +228,8 @@
       "signal": "Quantitative ddPCR",
       "model": "continuous",
       "response": "concentration",
-      "data": "raw/wastewaterscan/ddpcr/enterovirus_d68.tsv",
-      "data_sha256": "424c09d484720baeea54b138bc563d7b68fd32b304584bb72ed895d2b8c87a50",
+      "data": "local/plant-date-matched-dpcr-inputs/enterovirus_d68.tsv",
+      "data_sha256": "6c8aac71079b7c436b64ab1f67d5fad43c5c298abf8478c8d52c169a8eb5bba2",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -258,7 +258,7 @@
       "model": "detection",
       "response": "detected",
       "data": "wastewaterscan/metagenomic/rsv.tsv",
-      "data_sha256": "3f41ad2d8e852e7e607555bfc0bfaace7b88fddac658f36a248e18a7f233299c",
+      "data_sha256": "f2d7a4d9b15aaef277b1aa3081d5cf2a384aad25c497bee68d3478c2bb2e469f",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "detection"
@@ -272,7 +272,7 @@
       "model": "continuous",
       "response": "RPKMF",
       "data": "wastewaterscan/metagenomic/rsv.tsv",
-      "data_sha256": "3f41ad2d8e852e7e607555bfc0bfaace7b88fddac658f36a248e18a7f233299c",
+      "data_sha256": "f2d7a4d9b15aaef277b1aa3081d5cf2a384aad25c497bee68d3478c2bb2e469f",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -285,8 +285,8 @@
       "signal": "Quantitative ddPCR",
       "model": "continuous",
       "response": "concentration",
-      "data": "raw/wastewaterscan/ddpcr/rsv.tsv",
-      "data_sha256": "32beb8a796350742b2b6b98a48469803b32e8ab69608f84155a0139fedd49866",
+      "data": "local/plant-date-matched-dpcr-inputs/rsv.tsv",
+      "data_sha256": "3fbcd2c90a15d56dd5c79643c015a37d26dfe2de348eb956c2d45f47dd44d9cf",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -314,7 +314,7 @@
       "model": "detection",
       "response": "detected",
       "data": "wastewaterscan/metagenomic/influenza_b.tsv",
-      "data_sha256": "465330036eb865acaa9f99eb9dc3cdc85ed368717c774f4a81e6a28d7bf4a64a",
+      "data_sha256": "9e8ff4d4d438fdc5ce9a6c40a91fd4ed8b0ee1b9ecb1988a977c1ad7de14add0",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "detection"
@@ -328,7 +328,7 @@
       "model": "continuous",
       "response": "RPKMF",
       "data": "wastewaterscan/metagenomic/influenza_b.tsv",
-      "data_sha256": "465330036eb865acaa9f99eb9dc3cdc85ed368717c774f4a81e6a28d7bf4a64a",
+      "data_sha256": "9e8ff4d4d438fdc5ce9a6c40a91fd4ed8b0ee1b9ecb1988a977c1ad7de14add0",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -341,8 +341,8 @@
       "signal": "Quantitative ddPCR",
       "model": "continuous",
       "response": "concentration",
-      "data": "raw/wastewaterscan/ddpcr/influenza_b.tsv",
-      "data_sha256": "39fafebc48d934fe40cdf301cec462c51f9af232d466c8ca711da65513e19e76",
+      "data": "local/plant-date-matched-dpcr-inputs/influenza_b.tsv",
+      "data_sha256": "d6096d08eb551ed1568e0bcc66ce03fe913aea7e377e4b0beeae2fa7984e2eba",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -370,7 +370,7 @@
       "model": "detection",
       "response": "detected",
       "data": "wastewaterscan/metagenomic/sars_cov2.tsv",
-      "data_sha256": "5b7d108d0b2fd44bf8b615fa963902ed1542a175baa61f5ba12df851fd6f4e0f",
+      "data_sha256": "f3722dfc0adc18c38330b1f3b83f9165a0349eb39bb02deb17558f504102e183",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "detection"
@@ -384,7 +384,7 @@
       "model": "continuous",
       "response": "RPKMF",
       "data": "wastewaterscan/metagenomic/sars_cov2.tsv",
-      "data_sha256": "5b7d108d0b2fd44bf8b615fa963902ed1542a175baa61f5ba12df851fd6f4e0f",
+      "data_sha256": "f3722dfc0adc18c38330b1f3b83f9165a0349eb39bb02deb17558f504102e183",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"
@@ -397,8 +397,8 @@
       "signal": "Quantitative ddPCR",
       "model": "continuous",
       "response": "concentration",
-      "data": "raw/wastewaterscan/ddpcr/sars_cov2.tsv",
-      "data_sha256": "b1f9a5572dc1bb0d934719203d4b01d0b86d71e42be6978dfba7db795e987c2b",
+      "data": "local/plant-date-matched-dpcr-inputs/sars_cov2.tsv",
+      "data_sha256": "25dd360e9d7b8c7d262feb7352a99ec4de33b18a3255917a79dd1a851ce0a191",
       "trajectory_draw_stride": 1,
       "sampler": {
         "dense_mass": "rpkmf"

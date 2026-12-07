@@ -44,7 +44,11 @@ def main():
         path = args.input_dir / f"{key}.tsv"
         data = pd.read_csv(path, sep="\t", parse_dates=["date"],
                            usecols=["sample_id", "date", "site_state", "site_code", "detected", "RPKMF"])
-        assert data.sample_id.is_unique and data.site_code.str.fullmatch(r"City [1-9][0-9]*").all()
+        states = data.site_state.map(STATE_ABBREVIATIONS)
+        city_numbers = data.site_code.str.fullmatch(r"City [1-9][0-9]*", na=False)
+        state_codes = data.site_code.str.fullmatch(r"[A-Z]{2}-[0-9]{2}", na=False) & data.site_code.str[:2].eq(states)
+        if not (data.sample_id.is_unique and states.notna().all() and (city_numbers | state_codes).all()):
+            raise ValueError(f"Invalid sample IDs, states, or site codes in {path.name}.")
         identity = data[["sample_id", "date", "site_state", "site_code"]].sort_values("sample_id").reset_index(drop=True)
         if reference is None:
             reference = identity
@@ -60,7 +64,7 @@ def main():
     sites = reference[["site_state", "site_code"]].drop_duplicates().sort_values(["site_state", "site_code"]).reset_index(drop=True)
     assert len(sites) == 32 and sites.site_state.nunique() == 22
     site_index = {tuple(row): i for i, row in enumerate(sites.to_numpy())}
-    labels = [f"{STATE_ABBREVIATIONS[state]} · {alias}"
+    labels = [f"{STATE_ABBREVIATIONS[state]} · {alias}" if alias.startswith("City ") else alias
               for state, alias in sites.itertuples(index=False, name=None)]
     minimum, maximum = all_data.date.min(), all_data.date.max()
     positives = all_data.loc[all_data.detected.eq(1), "RPKMF"]

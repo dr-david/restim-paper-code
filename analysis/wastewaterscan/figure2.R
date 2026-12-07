@@ -47,7 +47,7 @@ stopifnot(all(quarter_data$state %in% states$NAME))
 WIDTH_MM <- 250
 HEIGHT_MM <- 270
 ROWS <- 3L
-INSET_WIDTH <- 37
+INSET_WIDTH <- 40
 INSET_HEIGHT <- 13
 TRAJECTORY_Y <- .70
 TRAJECTORY_HEIGHT <- .60
@@ -59,7 +59,7 @@ metric <- "fraction_above_one"
 colors <- c("Clinical" = "#555555", "Metagenomics detections" = "#0072B2",
             "Metagenomics RPKMF" = "#D55E00", "Quantitative ddPCR" = "#009E73")
 curve_labels <- c("Clinical" = "Clinical", "Metagenomics detections" = "detections",
-                  "Metagenomics RPKMF" = "detections +RPKMF", "Quantitative ddPCR" = "ddPCR")
+                  "Metagenomics RPKMF" = "detections + RPKMF", "Quantitative ddPCR" = "RT-dPCR")
 fraction_palette <- scales::div_gradient_pal(low = "#2166AC", mid = "#FAFAFA", high = "#B2182B")(
   seq(0, 1, length.out = 256))
 boundary_records <- list()
@@ -76,8 +76,8 @@ correlation_tile <- function(virus) {
   methods <- c("Metagenomics detections", "Metagenomics RPKMF")
   labels <- unname(curve_labels[methods])
   references <- c("Quantitative ddPCR", "Clinical")
-  column_labels <- c("ddPCR", "Clinical")
-  x <- c(.65, .87)
+  column_labels <- unname(curve_labels[references])
+  x <- c(.655, .90)
   children <- list(
     grid::rectGrob(gp = grid::gpar(fill = "white", col = NA)),
     grid::textGrob("r =", x = .025, y = .80, just = "left", gp = grid::gpar(fontsize = 6.2))
@@ -239,7 +239,7 @@ virus_panel <- function(virus, index) {
 }
 
 shared_legend <- function() {
-  title <- "Fraction of days with R(t) > 1 (detections +RPKMF)"
+  title <- paste0("Fraction of days with R(t) > 1 (", curve_labels[["Metagenomics RPKMF"]], ")")
   font <- grid::gpar(fontsize=7.2)
   order <- c("Metagenomics detections", "Metagenomics RPKMF", "Quantitative ddPCR", "Clinical")
   key_x <- c(57, 93, 141, 170)

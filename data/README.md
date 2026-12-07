@@ -14,29 +14,23 @@ The manuscript identifies the upstream sources as [WISE wastewater surveillance]
 
 ## WastewaterSCAN sequencing inputs
 
-The six checked-in TSVs in `data/wastewaterscan/metagenomic/` describe the same 2,519 samples across 32 pseudonymized locations in 22 states, from 28 October 2025 through 17 September 2026. Each row contains a fresh sample ID, date, state, state-specific `City N` code, detection, and RPKMF. The location codes are used for the S3 tile plot. State and collection date identify the groups and days for Figure 2. Exact dates and measurement values remain in the TSVs and may be linkable to external records.
-
-Maintainers with the named source snapshots can rebuild the public tables using the local dictionary. Use the current dictionary to preserve the existing codes and checksums. Keep `data/local/site_aliases.json` with the local inputs.
-
-```sh
-python -I analysis/wastewaterscan/prepare_metagenomic.py PATH_TO_NAMED_SEQUENCING_TABLES
-```
+The six local TSVs in `data/wastewaterscan/metagenomic/` describe the same 2,519 samples across 32 pseudonymized locations in 22 states, from 28 October 2025 through 17 September 2026. Each row contains a sample ID, date, state, pseudonymous site code, detection, and RPKMF. Figure 2 and S3 read these prepared tables directly. S3 uses the site codes for the tile plot. State and collection date identify the groups and days for Figure 2. Exact dates and measurement values remain in the TSVs and may be linkable to external records.
 
 ## Local Figure 2 inputs
 
-Use the six TSV filenames in the checked-in metagenomic directory for the corresponding files in each local input directory.
+Place the six RT-dPCR and six clinical TSVs in the directories below. Each uses the same six target filenames as the metagenomic inputs.
 
-| Directory under `data/raw/wastewaterscan/` | Contents |
+| Directory | Contents |
 | --- | --- |
-| `ddpcr/` | WastewaterSCAN concentrations and state columns from the preceding analysis. |
-| `clinical/` | CDC FluView for influenza A and B, NREVSS for HMPV, RSV, and SARS-CoV-2, and NVSN for EV-D68. The EV-D68 table uses approximate positive counts from reported positivity and enrolment. |
-| `geography/` | `us_states_insets.gpkg`, the projected 2024 US Census 1:20,000,000 state polygons with Alaska and Hawaii inset. SHA-256 `31ebb3f27ef49d8f768a8126340264b7b8a0a33e7ea8556421fb446d8d692380`. |
+| `data/local/plant-date-matched-dpcr-inputs/` | WastewaterSCAN concentrations matched to metagenomic samples by treatment plant and collection date. The prepared TSVs contain `date`, `site_state`, and `concentration`. |
+| `data/raw/wastewaterscan/clinical/` | CDC FluView for influenza A and B, NREVSS for HMPV, RSV, and SARS-CoV-2, and NVSN for EV-D68. The EV-D68 table uses approximate positive counts from reported positivity and enrollment. |
+| `data/raw/wastewaterscan/geography/` | `us_states_insets.gpkg`, the projected 2024 US Census 1:20,000,000 state polygons with Alaska and Hawaii inset. SHA-256 `31ebb3f27ef49d8f768a8126340264b7b8a0a33e7ea8556421fb446d8d692380`. |
 
 The [fit recipe](../analysis/wastewaterscan/figure2_fits.json) gives the exact input paths and SHA-256 values. Access and redistribution details for the local source snapshots are pending.
 
 ## Figure 2 analysis window
 
-Both full wastewater streams cover 28 October 2025 through 17 September 2026. All clinical files contain Saturday-ending observations starting 4 October 2025. Their final weeks differ by virus.
+The full metagenomic snapshot covers 28 October 2025 through 17 September 2026. All clinical files contain Saturday-ending observations starting 4 October 2025. Their final weeks differ by virus.
 
 | Clinical series | Last week in the source | Rows retained for Figure 2 |
 | --- | --- | ---: |
@@ -47,4 +41,4 @@ Both full wastewater streams cover 28 October 2025 through 17 September 2026. Al
 | RSV | 10 October 2026 | 428 |
 | SARS-CoV-2 | 10 October 2026 | 448 |
 
-Figure 2 retains the 45 full weeks from Sunday 2 November 2025 through Saturday 12 September 2026. The first retained clinical observation is labelled 8 November. Each wastewater target has 2,441 metagenomic samples and 6,627 ddPCR measurements in the common window. The last metagenomic sample was collected on 11 September. The model uses one shared spline calendar and reports each curve over its observed support. S3 describes the full sequencing snapshot.
+Figure 2 retains the 45 full weeks from Sunday 2 November 2025 through Saturday 12 September 2026. The first retained clinical observation is labeled 8 November. Each wastewater target has 2,441 metagenomic samples and 2,424 RT-dPCR samples in the common window. The last metagenomic sample in that window was collected on 11 September. The model uses one shared spline calendar and reports each curve over its observed support. S3 describes the full sequencing snapshot.
